@@ -1,0 +1,73 @@
+body{
+    font-family: Arial;
+    background: #f4f6f9;
+    margin: 0;
+}
+
+.container{
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgb(0, 0, 0);
+}
+
+input,
+select,
+textarea,
+button{
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+textarea{
+    min-height: 100px;
+    resize: none;
+}
+
+button{
+    background: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #0056B3;
+}
+
+.card{
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 15 px 0;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 2px 8px rgb(0, 0, 0);
+}
+
+.verde{
+    background: #2ecc71;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.amarelo{
+    background: #f1c40f;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.vermelho{
+    background: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6pc;
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div class="container">
+        <h2>Sistema Hospitilar</h2>
+        <input id="usuario" placeholder="Usuario">
+        <input id="senha" type="password" placeholder="Senha">
+        <button onclick="login()">Entrar</button>
+    </div>
+
+    <script>
+        function login() {
+            fetch("http://localhost:3000/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    usuario: usuario.value,
+                    senha: senha.value
+                })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if(data.tipo === "triagem") location.href = "triagem.html"
+                  if(data.tipo === "medico") location.href = "medico.html"
+                    if(data.tipo === "atendimento") location.href = "atendimento.html"
+            })
+        }
+    </script>
+</body>
+</html>

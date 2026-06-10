@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Painel Médico</h2>
+
+        <div id="triagens"></div>
+    
+
+    <br>
+
+    <h3>Consulta</h3>
+
+    <input id="paciente" placeholder="paciente">
+     <input id="Diagnostico" placeholder="Diagnostico">
+      <input id="Medicação" placeholder="Medicação">
+      <textarea id="obs" placeholder="observacao"></textarea>
+      <button onclick="salvar()">
+        Salvar
+      </button>
+    </div>
+
+    <script>
+        function carregar() {
+            fetch("/triagens")
+            .then(r => r.json())
+
+            .then(data =>{
+                const div =
+                document.getElementById("triagens");
+                div.innerHTML = "";
+
+                data.forEach(t => {
+
+                    div.innerHTML += `
+                    <div class="card">
+                        <h3>$(t.nome)</h3>
+                        <p>
+                        
+                    <b>Sintomas</b>
+                    ${t.sintomas || t.sintomas}
+                    </p>
+                    <b>Temperatura:</p>
+                        ${t.temperatura || t.temp}ºC
+                        </p>
+
+                        <p>
+                            <span class="${t.risco}">
+                                ${t.risco}
+                                </span>
+                                </p>
+                                
+                                <p>
+                                <b>Alergia:</b>
+                                ${t.alergia || "Nenhuma"}
+                                   </p>
+                                   
+                                   <p>
+
+                                    <b>Observação:</b>
+
+                                    ${t.obeservacao || "Nenhuma"}
+                                    </p>
+
+                                    <buuton onclick='selecionar(
+                                    "${t.nome}",
+                                    "${t.alergia}"
+                                    
+                                    )'
+                                    >
+
+                                    Atender
+
+                                    </buuton>
+
+                                    </div>
+                                `;
+                
+            })
+        })
+        }
+
+        function selecionar(nome, Alergia){
+
+            document.getElementById("paciente").value =
+            nome;
+
+            if (
+                alergia &&
+                alergia !== "Nenhuma"
+            ){
+            alert(
+                "Paciente possui alergia!"
+            )
+        }
+        }
+
+        function salvar(){
+            fetch("/consulta",{
+
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                    body: JSON.stringify({
+                        paciente: paciente.value,
+
+                    diagnostico: diagnostico.value,
+                    
+                    obs: obs.value
+
+                    })
+            });
+            alert("Consulta salva");
+        }
+
+        carregar()
+    </script>
+</body>
+</html>

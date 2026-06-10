@@ -1,0 +1,30 @@
+{
+    "usuarios": [
+        {
+            "usuario": "triagem",
+            "senha": "123",
+            "tipo": "triagem"
+        },
+        {
+            "usuario": "medico",
+            "senha": "123",
+            "tipo": "medico"
+        },
+        {
+            "usuario": "atedimento",
+            "senha": "123",
+            "tipo": "atendimento"
+        }
+    ],
+    "pacientes": [
+        {
+            "id": 1,
+            "nome": "Giovana Vieira",
+            "cpf": "123.456.789-00",
+            "tipo": "particular",
+            "status": "aguardando triagem",
+            "createdAt": "2024-06-01T10:00:00Z"
+            
+            }
+        ]
+    }
